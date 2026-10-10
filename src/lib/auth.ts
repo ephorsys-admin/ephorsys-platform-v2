@@ -2,18 +2,8 @@ import NextAuth, { type NextAuthOptions, type Session, type User } from "next-au
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import type { JWT } from "next-auth/jwt";
-
-/* ─────────────────────────────────────────────────────────────
-   Hard-coded admin credentials — no seed script / DB user needed.
-
-   To change the password:
-     1. Run:  node scripts/gen-hash.cjs
-     2. Replace ADMIN_PASSWORD_HASH below with the output hash.
-     3. Restart the dev / production server.
-───────────────────────────────────────────────────────────────*/
-const ADMIN_EMAIL = "admin@ephorsys.com";
-const ADMIN_PASSWORD_HASH =
-  "$2b$12$r3Ssl7YelpOJ7HmY49Ykce3O/bPxM4FNQj/J4OeDdFawuaz4QxxR6";
+import { connectDB } from "@/lib/db";
+import AdminConfigModel from "@/models/AdminConfig";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -26,18 +16,35 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        // Check email (case-insensitive)
-        if (credentials.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase())
-          return null;
+        await connectDB();
 
-        // Verify password against the pre-hashed value — no DB lookup needed
+        // Load admin config (passwordHash uses select:false — must be explicit)
+        const adminConfig = await AdminConfigModel.findOne({
+          key: "admin",
+        }).select("+passwordHash");
+
+        if (!adminConfig) return null;
+
+        // Case-insensitive email match
+        if (
+          credentials.email.trim().toLowerCase() !==
+          adminConfig.email.toLowerCase()
+        ) {
+          return null;
+        }
+
+        // Timing-safe password verification
         const isValid = await bcrypt.compare(
           credentials.password as string,
-          ADMIN_PASSWORD_HASH
+          adminConfig.passwordHash
         );
         if (!isValid) return null;
 
-        return { id: "admin", email: ADMIN_EMAIL, role: "admin" };
+        return {
+          id: "admin",
+          email: adminConfig.email,
+          role: "admin",
+        };
       },
     }),
   ],
