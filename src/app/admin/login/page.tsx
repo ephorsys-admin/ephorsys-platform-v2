@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Loader2, Mail, Lock, Eye, EyeOff } from "lucide-react";
 
 export default function AdminLoginPage() {
@@ -115,6 +116,16 @@ export default function AdminLoginPage() {
                   )}
                 </button>
               </div>
+            </div>
+
+            {/* Forgot Password link */}
+            <div className="flex justify-end">
+              <Link
+                href="/admin/forgot-password"
+                className="text-[11px] text-[#42720e] hover:text-[#74c316] font-semibold transition-colors duration-200 hover:underline underline-offset-2"
+              >
+                Forgot password?
+              </Link>
             </div>
 
             {error && (

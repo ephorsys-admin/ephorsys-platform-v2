@@ -47,14 +47,21 @@ export default withAuth(
     }
 
     // Protect admin API routes — return 401 JSON if not logged in or not admin
-    if (pathname.startsWith("/api/admin")) {
+    // Allow forgot-password API routes — they are public by design (handle their own auth)
+    const isForgotPasswordRoute = pathname.startsWith("/api/auth/forgot-password");
+    if (pathname.startsWith("/api/admin") && !isForgotPasswordRoute) {
       if (!token || token.role !== "admin") {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       }
     }
 
     // Protect admin pages — redirect to login if not logged in or not admin
-    if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login")) {
+    // Allow: /admin/login and /admin/forgot-password (public auth pages)
+    const isPublicAdminPage =
+      pathname.startsWith("/admin/login") ||
+      pathname.startsWith("/admin/forgot-password");
+
+    if (pathname.startsWith("/admin") && !isPublicAdminPage) {
       if (!token || token.role !== "admin") {
         return NextResponse.redirect(new URL("/admin/login", req.url));
       }
