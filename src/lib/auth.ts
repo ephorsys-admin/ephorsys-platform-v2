@@ -1,7 +1,6 @@
-import NextAuth, { type NextAuthOptions, type Session, type User } from "next-auth";
+import NextAuth, { type NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
-import type { JWT } from "next-auth/jwt";
 import { connectDB } from "@/lib/db";
 import AdminConfigModel from "@/models/AdminConfig";
 
@@ -23,21 +22,28 @@ export const authOptions: NextAuthOptions = {
           key: "admin",
         }).select("+passwordHash");
 
+        // TEMP DEBUG
+        console.log("[auth] config found:", !!adminConfig, "| has hash:", !!adminConfig?.passwordHash);
+
         if (!adminConfig) return null;
 
+        const typedEmail = credentials.email.trim().toLowerCase();
+
+        // TEMP DEBUG
+        console.log("[auth] typed:", typedEmail, "| stored:", adminConfig.email?.toLowerCase());
+
         // Case-insensitive email match
-        if (
-          credentials.email.trim().toLowerCase() !==
-          adminConfig.email.toLowerCase()
-        ) {
-          return null;
-        }
+        if (typedEmail !== adminConfig.email.toLowerCase()) return null;
 
         // Timing-safe password verification
         const isValid = await bcrypt.compare(
           credentials.password as string,
           adminConfig.passwordHash
         );
+
+        // TEMP DEBUG
+        console.log("[auth] password valid:", isValid, "| hash prefix:", adminConfig.passwordHash?.slice(0, 4));
+
         if (!isValid) return null;
 
         return {

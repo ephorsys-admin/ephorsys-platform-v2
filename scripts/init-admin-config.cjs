@@ -19,11 +19,13 @@ const path = require("path");
 const fs = require("fs");
 
 // ── Load .env.local manually (no dotenv dependency required) ────────────────
-const envPath = path.resolve(__dirname, "../.env.local");
-if (!fs.existsSync(envPath)) {
-  console.error("❌ .env.local not found. Please create it first.");
+const envCandidates = [".env.local", ".env"].map((f) => path.resolve(__dirname, "..", f));
+const envPath = envCandidates.find((p) => fs.existsSync(p));
+if (!envPath) {
+  console.error("❌ Neither .env.local nor .env found in project root.");
   process.exit(1);
 }
+console.log("📄 Using env file:", path.basename(envPath));
 
 const envLines = fs.readFileSync(envPath, "utf-8").split("\n");
 for (const line of envLines) {
@@ -44,8 +46,8 @@ for (const line of envLines) {
  * ADMIN_EMAIL   — the email the admin will use to log in and receive OTPs.
  * ADMIN_PASSWORD — the initial plain-text password (will be hashed; not stored).
  */
-const ADMIN_EMAIL = "admin@ephorsys.com";
-const ADMIN_PASSWORD = "Ephorsys@Admin2024!"; // Change this!
+const ADMIN_EMAIL = "ephorsys@gmail.com";
+const ADMIN_PASSWORD = "Ephorsys@20252627"; // apna naya strong password
 
 // ── Schema (inline to avoid TypeScript transpilation) ───────────────────────
 const AdminConfigSchema = new mongoose.Schema(
@@ -78,8 +80,8 @@ async function main() {
   if (existing) {
     console.log(
       "\n⚠️  AdminConfig already exists in the database.\n" +
-        "   To avoid overwriting your live credentials, this script will NOT update it.\n" +
-        "   Use the forgot-password flow in the app to change the password."
+      "   To avoid overwriting your live credentials, this script will NOT update it.\n" +
+      "   Use the forgot-password flow in the app to change the password."
     );
     await mongoose.disconnect();
     process.exit(0);

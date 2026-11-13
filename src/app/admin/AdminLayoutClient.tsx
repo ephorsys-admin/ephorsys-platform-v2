@@ -4,11 +4,16 @@ import { usePathname } from "next/navigation";
 import AdminSidebar from "./AdminSidebar";
 import { Toaster } from "sonner";
 
+// Public auth pages: rendered without the admin sidebar layout
+const AUTH_ROUTES = ["/admin/login", "/admin/forgot-password"];
+
 export default function AdminLayoutClient({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isLoginPage = pathname === "/admin/login";
+  const isAuthPage = AUTH_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(route + "/")
+  );
 
-  if (isLoginPage) {
+  if (isAuthPage) {
     return <div className="min-h-screen bg-white text-gray-900">{children}</div>;
   }
 
