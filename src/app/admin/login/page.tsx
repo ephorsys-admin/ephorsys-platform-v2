@@ -93,6 +93,7 @@ export default function AdminLoginPage() {
               <label className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#42720e]">
                 <Lock className="w-3.5 h-3.5" />
                 Security Key
+                {/*  */}
               </label>
               <div className="relative">
                 <input
