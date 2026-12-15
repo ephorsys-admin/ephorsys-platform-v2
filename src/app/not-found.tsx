@@ -151,7 +151,7 @@ export default function NotFound() {
 
   /* ── shared digit style ── */
   const digitStyle: React.CSSProperties = {
-    fontFamily: "'Fredoka One', 'Nunito', sans-serif",
+    fontFamily: "'Poppins', sans-serif",
     // ✅ Changed: was plain white (#fff) with violet glow
     // Now uses #e8ffd0 (light mint — same as footer headings) with matching green glow
     color: '#e8ffd0',
@@ -225,7 +225,7 @@ export default function NotFound() {
           {/* ✅ Changed: was text-slate-100 → #e8ffd0 (light mint heading, matches footer col headings) */}
           <h2
             className="text-2xl sm:text-3xl font-bold"
-            style={{ fontFamily: "'Nunito', sans-serif", color: '#e8ffd0' }}
+            style={{ fontFamily: "'Poppins', sans-serif", color: '#e8ffd0' }}
           >
             Lost in space!
           </h2>
@@ -244,7 +244,7 @@ export default function NotFound() {
             asChild
             className="px-7 py-5 bg-[#537a2e] hover:bg-[#537a2e]/80 font-bold rounded-2xl shadow-lg transition-all w-full sm:w-auto h-auto text-base group border-0"
             // ✅ Changed: button text uses #e8ffd0 instead of plain white for cohesion
-            style={{ fontFamily: "'Nunito', sans-serif", color: '#e8ffd0' }}
+            style={{ fontFamily: "'Poppins', sans-serif", color: '#e8ffd0' }}
           >
             <Link href="/">
               <Home className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
@@ -259,7 +259,7 @@ export default function NotFound() {
             // hover text upgrades to #e8ffd0 for clear feedback
             className="px-7 py-5 font-bold rounded-2xl transition-all w-full sm:w-auto h-auto text-base group"
             style={{
-              fontFamily: "'Nunito', sans-serif",
+              fontFamily: "'Poppins', sans-serif",
               background: 'transparent',
               border: '1px solid #537a2e',
               color: '#c5e08a',
@@ -279,15 +279,11 @@ export default function NotFound() {
         </div>
 
         {/* ✅ Added: subtle tertiary credit line using #537a2e — matches footer copyright */}
-        <p className="text-xs mt-4" style={{ color: '#537a2e', fontFamily: "'Nunito', sans-serif" }}>
+        <p className="text-xs mt-4" style={{ color: '#537a2e', fontFamily: "'Poppins', sans-serif" }}>
           Error 404 · Page not found
         </p>
 
       </div>
-
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap');
-      `}</style>
     </div>
   );
 }

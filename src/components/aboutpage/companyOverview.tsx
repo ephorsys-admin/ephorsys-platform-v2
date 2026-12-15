@@ -146,7 +146,7 @@ function MilestoneRow({
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45, delay: 0.18 }}
           className="mb-4 text-xl font-black leading-tight text-gray-900 sm:text-2xl lg:text-3xl"
-          style={{ fontFamily: "'Syne', sans-serif" }}
+          style={{ fontFamily: "'Poppins', sans-serif" }}
         >
           {milestone.title}
         </motion.h3>
@@ -208,14 +208,14 @@ export default function CompanyTimeline() {
         }}
       />
 
-      <div className="dm-sans relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+      <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
         {/* ── Heading ── */}
         <div ref={headingRef} className="mb-12 sm:mb-16">
           <motion.h2
             initial={{ opacity: 0, y: 18 }}
             animate={headingInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="syne text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl lg:text-5xl"
+            className="text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl lg:text-5xl"
           >
             Where It All Began…{" "}
             <span className="text-[#74c316]">and Where We're Going</span>

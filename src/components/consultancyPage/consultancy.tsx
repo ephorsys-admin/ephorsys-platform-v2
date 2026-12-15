@@ -261,7 +261,7 @@ export default function ConsultancyPage() {
             <motion.div custom={0} variants={fadeUp}>
               <h2
                 className="text-2xl sm:text-2xl lg:text-[2.65rem] font-extrabold text-gray-900 leading-tight tracking-tight"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
            Let’s Turn Your Business <span className="text-[#74c316]">Idea Into Reality</span> 
               </h2>
@@ -295,7 +295,7 @@ export default function ConsultancyPage() {
             <motion.div custom={2} variants={fadeUp}>
               <h4
                 className="text-sm font-bold text-gray-900 mb-3 tracking-wide"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 We can help you with:
               </h4>
@@ -329,7 +329,7 @@ export default function ConsultancyPage() {
             <div className="mb-7">
               <h3
                 className="text-xl sm:text-2xl font-extrabold text-gray-900"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 Fill the Form Below
               </h3>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Syne, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -11,21 +10,10 @@ import Chatbot from "@/components/Chatbot";
 import Preloader from "@/components/Preloader";
 import ScrollAnimations from "@/components/ui/scrollAnimations";
 import SocialMedia from "@/components/outlet/socialMedia";
+import OfficialPopup from "@/components/OfficialPopup";
 
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["400", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -102,8 +90,24 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <meta
+          name="google-site-verification"
+          content="w1tLWKOwHz5y4qLAu2OTuqGt3FDTj-9ZB4URrYyAkvk"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body
-        className={`${syne.variable} ${inter.variable} antialiased min-h-screen flex flex-col`}
+        className="font-sans antialiased min-h-screen flex flex-col"
         suppressHydrationWarning
       >
         {/* Global scroll animations */}
@@ -131,6 +135,7 @@ export default function RootLayout({
 
         {/* Preloader */}
         {/* <Preloader /> */}
+        <OfficialPopup />
         <SocialMedia />
 
         <Navbar />

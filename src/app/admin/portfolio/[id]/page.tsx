@@ -40,6 +40,7 @@ export default function ProjectEditorPage() {
       solution: "",
       role: "",
       teamSize: 1,
+      order: 1,
       startDate: "",
       endDate: "",
       durationText: "",
@@ -91,6 +92,7 @@ export default function ProjectEditorPage() {
           setValue("solution", p.solution);
           setValue("role", p.role);
           setValue("teamSize", p.teamSize);
+          setValue("order", p.order ?? 1);
           setValue("startDate", p.startDate ? new Date(p.startDate).toISOString().split("T")[0] : "");
           setValue("endDate", p.endDate ? new Date(p.endDate).toISOString().split("T")[0] : "");
           setValue("durationText", p.durationText);
@@ -205,7 +207,7 @@ export default function ProjectEditorPage() {
             {errors.tagline && <p className={errCls}>{errors.tagline.message?.toString()}</p>}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className={labelCls}>Category *</label>
               <select {...register("category")} className={`${inputCls} [&>option]:bg-white`}>
@@ -228,6 +230,12 @@ export default function ProjectEditorPage() {
               <label className={labelCls}>Development Team Size *</label>
               <input type="number" {...register("teamSize")} placeholder="e.g. 5" className={inputCls} />
               {errors.teamSize && <p className={errCls}>{errors.teamSize.message?.toString()}</p>}
+            </div>
+
+            <div>
+              <label className={labelCls}>Display Order (1 = 1st, 2 = 2nd) *</label>
+              <input type="number" min="1" {...register("order")} placeholder="e.g. 1" className={inputCls} />
+              {errors.order && <p className={errCls}>{errors.order.message?.toString()}</p>}
             </div>
           </div>
 

@@ -98,7 +98,7 @@ export default async function PortfolioHero() {
         <div className="max-w-xl">
             <h1
                 className="text-4xl sm:text-5xl md:text-6xl font-black text-white  mb-4"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
             >
                 Proven Work
             </h1>

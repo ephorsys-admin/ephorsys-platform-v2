@@ -13,6 +13,7 @@ export interface IProject extends Document {
   solution: string;
   role: string;
   teamSize: number;
+  order?: number;
   startDate: Date;
   endDate: Date;
   durationText: string;
@@ -55,6 +56,7 @@ const ProjectSchema = new Schema<IProject>(
     solution: { type: String, required: true },
     role: { type: String, required: true },
     teamSize: { type: Number, required: true },
+    order: { type: Number, default: 0 },
     startDate: { type: Date, required: true },
     endDate: { type: Date, required: true },
     durationText: { type: String, required: true },

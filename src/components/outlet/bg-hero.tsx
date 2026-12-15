@@ -45,10 +45,6 @@ export default function BgHero({
       className={`relative w-full overflow-hidden ${className}`}
       style={{ minHeight: "62vh" }}
     >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap');
-      `}</style>
-
       {/* ── Background ── */}
       <div className="absolute inset-0 z-0">
         {imageSrc ? (
@@ -139,7 +135,7 @@ export default function BgHero({
             )}
             <span
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "'Poppins', sans-serif",
                 fontSize: 10,
                 fontWeight: 700,
                 letterSpacing: "0.2em",
@@ -159,7 +155,7 @@ export default function BgHero({
           transition={{ duration: 0.6, delay: 0.07 }}
           className={`w-full ${isCenter ? "max-w-4xl" : "max-w-3xl"}`}
           style={{
-            fontFamily: "'Syne', sans-serif",
+            fontFamily: "'Poppins', sans-serif",
             fontWeight: 800,
             /* 
               xs (320px) → ~1.75rem  (28px)
@@ -202,7 +198,7 @@ export default function BgHero({
             transition={{ duration: 0.55, delay: 0.2 }}
             className={`w-full ${isCenter ? "max-w-xl" : "max-w-lg"}`}
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "'Poppins', sans-serif",
               fontSize: "clamp(0.85rem, 1.5vw + 0.3rem, 1.05rem)",
               fontWeight: 400,
               lineHeight: 1.75,
@@ -235,7 +231,7 @@ export default function BgHero({
                   className="group inline-flex items-center justify-center gap-2 cursor-pointer
                      transition-all duration-200 hover:-translate-y-px whitespace-nowrap"
                   style={{
-                    fontFamily: "'DM Sans', sans-serif",
+                    fontFamily: "'Poppins', sans-serif",
                     fontSize: 13,
                     fontWeight: 700,
                     letterSpacing: "0.01em",

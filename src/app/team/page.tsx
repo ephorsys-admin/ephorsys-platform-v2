@@ -75,7 +75,7 @@ export default async function Team() {
       {/* Ready to Join Our Team? Section */}
       <section className="bg-zinc-50 py-20 px-6 text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6" style={{ fontFamily: "var(--font-syne)" }}>
+          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
             Ready to <span className="text-[#74C316]">Join Our Team?</span>
           </h2>
           <p className="text-gray-500 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-body">
@@ -84,7 +84,6 @@ export default async function Team() {
           <a
             href="/career"
             className="inline-flex items-center justify-center bg-[#62A611] hover:bg-[#74C316] text-white font-semibold text-sm px-8 py-3.5 rounded-full shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
-            style={{ fontFamily: "var(--font-inter)" }}
           >
             View Open Positions
           </a>
