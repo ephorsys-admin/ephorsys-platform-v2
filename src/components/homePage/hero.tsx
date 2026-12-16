@@ -36,8 +36,6 @@ export default function HeroSection({ heroStats = [] }: { heroStats?: any[] }) {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap');
-
         :root {
           --green: #74c316;
           --green-dark: #74c316;
@@ -46,8 +44,8 @@ export default function HeroSection({ heroStats = [] }: { heroStats?: any[] }) {
           --text-muted: #4a604a;
         }
 
-        body { font-family: 'Inter', sans-serif; }
-        .font-syne { font-family: 'Syne', sans-serif !important; }
+        body { font-family: 'Poppins', sans-serif; }
+        .font-syne { font-family: 'Poppins', sans-serif !important; }
 
         @keyframes pulse {
           0%, 100% { opacity: 1; transform: scale(1); }
@@ -118,13 +116,13 @@ export default function HeroSection({ heroStats = [] }: { heroStats?: any[] }) {
               <button onClick={() => router.push("/contact")} className="btn-primary rounded-full px-3 py-4 text-sm font-semibold
                      text-white border-none cursor-pointer transition-all duration-200
                      hover:-translate-y-0.5"
-                style={{ background: "var(--text-dark)", fontFamily: "Inter, sans-serif" }}>
+                style={{ background: "var(--text-dark)", fontFamily: "'Poppins', sans-serif" }}>
                 <h4>Start Building</h4>
               </button>
               <button onClick={() => router.push("/contact")} className="btn-secondary rounded-full px-5 py-2 text-sm font-semibold
                      cursor-pointer transition-all duration-200 hover:-translate-y-0.5
                      bg-transparent border-[1.5px] border-[#b8d0b8]"
-                style={{ color: "var(--text-dark)", fontFamily: "Inter, sans-serif" }}>
+                style={{ color: "var(--text-dark)", fontFamily: "'Poppins', sans-serif" }}>
                 <h4>Contact Us</h4>
               </button>
             </div>

@@ -15,9 +15,13 @@ export const metadata: Metadata = {
 async function getProjects() {
   try {
     await connectDB();
-    const projects = await Project.find({ isPublished: true })
-      .sort({ createdAt: -1 })
-      .lean();
+    const rawProjects = await Project.find({ isPublished: true }).lean();
+    const projects = rawProjects.sort((a: any, b: any) => {
+      const orderA = a.order && a.order > 0 ? a.order : 999999;
+      const orderB = b.order && b.order > 0 ? b.order : 999999;
+      if (orderA !== orderB) return orderA - orderB;
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
     return JSON.parse(JSON.stringify(projects));
   } catch (error) {
     console.error("Failed to load portfolio projects:", error);
@@ -58,14 +62,14 @@ export default async function PortfolioPage() {
     <section className="pt-8 pb-6 text-center px-4 border-b border-slate-100">
   <p
     className="text-[9px] font-extrabold uppercase tracking-[0.25em] text-[#62a611] mb-3"
-    style={{ fontFamily: "var(--font-syne)" }}
+    style={{ fontFamily: "'Poppins', sans-serif" }}
   >
     Portfolio
   </p>
 
   <h1
     className="text-xl sm:text-2xl md:text-3xl lg:text-[2.8rem] font-black tracking-tight text-slate-900 leading-tight mb-3"
-    style={{ fontFamily: "var(--font-syne)" }}
+    style={{ fontFamily: "'Poppins', sans-serif" }}
   >
     Our Work  <span className="text-[#62a611]">Speaks for Us</span>
   </h1>
@@ -115,7 +119,7 @@ export default async function PortfolioPage() {
                   {/* Project Title */}
                   <h2
                     className="text-base sm:text-lg lg:text-[1.2rem] font-black text-slate-900 group-hover:text-[#62a611] transition-colors duration-300 leading-snug mb-2.5 tracking-tight"
-                    style={{ fontFamily: "var(--font-syne)" }}
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     {project.title}
                   </h2>
@@ -200,20 +204,20 @@ export default async function PortfolioPage() {
           <div>
             <p
               className="text-white/70 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.2em] mb-2"
-              style={{ fontFamily: "var(--font-syne)" }}
+              style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               Start a Project
             </p>
             <h2
               className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white leading-tight mb-5"
-              style={{ fontFamily: "var(--font-syne)" }}
+              style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               Ready to Build?
             </h2>
             <Link
               href="/consultancy"
               className="inline-block bg-white text-[#62a611] font-black text-[10px] sm:text-xs uppercase tracking-wider px-5 py-3.5 sm:px-7 sm:py-3.5 rounded-xl hover:bg-white/90 active:scale-[0.98] transition-all duration-200"
-              style={{ fontFamily: "var(--font-syne)" }}
+              style={{ fontFamily: "'Poppins', sans-serif" }}
             >
              Schedule a Free Consultation →
             </Link>

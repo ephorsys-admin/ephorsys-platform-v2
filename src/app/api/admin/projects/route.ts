@@ -20,10 +20,19 @@ export async function GET(request: NextRequest) {
   const page = Math.max(1, parseInt(searchParams.get("page") ?? "1"));
   const limit = 20;
 
-  const [projects, total] = await Promise.all([
-    Project.find().sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+  const [rawProjects, total] = await Promise.all([
+    Project.find().lean(),
     Project.countDocuments(),
   ]);
+
+  const sorted = rawProjects.sort((a: any, b: any) => {
+    const orderA = a.order && a.order > 0 ? a.order : 999999;
+    const orderB = b.order && b.order > 0 ? b.order : 999999;
+    if (orderA !== orderB) return orderA - orderB;
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+  });
+
+  const projects = sorted.slice((page - 1) * limit, page * limit);
 
   return NextResponse.json({ projects, total, page, pages: Math.ceil(total / limit) });
 }

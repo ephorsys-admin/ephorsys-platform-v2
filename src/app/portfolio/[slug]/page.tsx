@@ -70,13 +70,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <a
             href="/portfolio"
             className="text-xs font-bold text-slate-500 hover:text-[#62a611] transition-colors flex items-center gap-1.5"
-            style={{ fontFamily: "var(--font-syne)" }}
+            style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             ← Back to Portfolio
           </a>
           <span
             className="text-[10px] font-extrabold uppercase tracking-widest text-[#62a611]"
-            style={{ fontFamily: "var(--font-syne)" }}
+            style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             Case Study Detail
           </span>
@@ -103,12 +103,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
             {/* Project Header block */}
             <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.03)] p-6 sm:p-8 flex flex-col">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#62a611] mb-2" style={{ fontFamily: "var(--font-syne)" }}>
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#62a611] mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
                 {getCategoryLabel(project.category)}
               </span>
               <h1
                 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight tracking-tight mb-3"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 {project.title}
               </h1>
@@ -123,7 +123,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.05)] p-6 sm:p-8">
               <h2
                 className="text-xl sm:text-2xl font-black text-slate-900 mb-1 tracking-tight"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 Project Overview
               </h2>
@@ -145,7 +145,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.05)] p-6 sm:p-8">
                 <h2
                   className="text-xl sm:text-2xl font-black text-slate-900 mb-1 tracking-tight"
-                  style={{ fontFamily: "var(--font-syne)" }}
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
                   Our Solution
                 </h2>
@@ -164,7 +164,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {project.testimonial?.text && (
               <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.05)] p-6 sm:p-8">
                 <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-4"
-                  style={{ fontFamily: "var(--font-syne)" }}>
+                  style={{ fontFamily: "'Poppins', sans-serif" }}>
                   Client Testimonial
                 </p>
                 <blockquote className="text-base sm:text-lg font-bold italic text-slate-800 leading-relaxed mb-6 border-l-4 border-[#62a611] pl-5">
@@ -180,7 +180,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   )}
                   <div>
                     <span className="block text-sm font-black text-slate-900 tracking-tight"
-                      style={{ fontFamily: "var(--font-syne)" }}>
+                      style={{ fontFamily: "'Poppins', sans-serif" }}>
                       {project.testimonial.clientName}
                     </span>
                     <span className="block text-[10px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">
@@ -200,7 +200,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.05)] p-5">
               <h3
                 className="text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-4"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 Project Snapshot
               </h3>
@@ -328,7 +328,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.05)] p-5">
                 <h3
                   className="text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-4"
-                  style={{ fontFamily: "var(--font-syne)" }}
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
                   Technologies
                 </h3>
@@ -350,7 +350,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.05)] p-5">
                 <h3
                   className="text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-4"
-                  style={{ fontFamily: "var(--font-syne)" }}
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
                   Social Profiles
                 </h3>
@@ -417,7 +417,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div className="bg-[#62a611] rounded-2xl p-5">
               <h3
                 className="text-sm font-black text-white mb-1"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 Need a similar project?
               </h3>
@@ -427,14 +427,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <Link
                 href="/contact"
                 className="block w-full bg-white text-[#62a611] text-xs font-black text-center py-2.5 rounded-xl hover:bg-white/90 active:scale-[0.98] transition-all duration-200 mb-3"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 Contact Us
               </Link>
               <Link
                 href="/consultancy"
                 className="block w-full bg-white text-[#62a611] text-xs font-black text-center py-2.5 rounded-xl hover:bg-white/90 active:scale-[0.98] transition-all duration-200"
-                style={{ fontFamily: "var(--font-syne)" }}
+                style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 Book Free Consultation
               </Link>

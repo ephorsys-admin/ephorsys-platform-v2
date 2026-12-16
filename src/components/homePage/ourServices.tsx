@@ -78,8 +78,7 @@ export default function ServicesShowcase() {
       style={{
         minHeight: "100vh",
         backgroundColor: "#0a0a0a",
-        fontFamily:
-          "'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+        fontFamily: "'Poppins', sans-serif",
         color: "#fff",
         position: "relative",
         overflowX: "hidden",

@@ -31,7 +31,7 @@ export default function CertificationsSection({
     
         <h2
           className="text-4xl md:text-5xl font-black text-gray-900 mb-4 mt-2 tracking-tight leading-none"
-          style={{ fontFamily: "var(--font-syne)" }}
+          style={{ fontFamily: "'Poppins', sans-serif" }}
         >
           Trusted & <span className="text-[#74c316]">Certified</span>
         </h2>

@@ -65,7 +65,7 @@ function StatChip({
     >
       <span
         className="text-xl font-black text-white sm:text-2xl"
-        style={{ fontFamily: "'Syne', sans-serif" }}
+        style={{ fontFamily: "'Poppins', sans-serif" }}
       >
         {value}
       </span>
@@ -193,7 +193,7 @@ export default function AboutUs({ aboutStats = [] }: { aboutStats?: any[] }) {
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.08 }}
               className="mb-6 text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl md:text-4xl lg:text-5xl"
-              style={{ fontFamily: "'Syne', sans-serif" }}
+              style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               Our Story
               <span>
@@ -296,7 +296,7 @@ export default function AboutUs({ aboutStats = [] }: { aboutStats?: any[] }) {
             </span>
             <span
               className="text-2xl font-black text-white"
-              style={{ fontFamily: "'Syne', sans-serif" }}
+              style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               2025
             </span>
@@ -318,7 +318,7 @@ export default function AboutUs({ aboutStats = [] }: { aboutStats?: any[] }) {
               animate={textInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.08 }}
               className="mb-5 text-2xl font-extrabold leading-tight text-gray-900 sm:text-3xl"
-              style={{ fontFamily: "'Syne', sans-serif" }}
+              style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               Built to close the gap between ideas and execution.
             </motion.h3>

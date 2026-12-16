@@ -75,7 +75,7 @@ export default function AboutSection({ aboutStats = [] }: { aboutStats?: any[] }
                          active:translate-y-0"
               style={{
                 background: "#74c316",
-                fontFamily: "DM Sans, sans-serif",
+                fontFamily: "'Poppins', sans-serif",
               }}
             >
               <span className="absolute inset-0  opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-xl" />

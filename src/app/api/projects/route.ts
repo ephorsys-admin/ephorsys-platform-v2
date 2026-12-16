@@ -13,7 +13,13 @@ export async function GET(request: NextRequest) {
     if (category) query.category = category;
     if (isFeatured === "true") query.isFeatured = true;
 
-    const projects = await Project.find(query).sort({ createdAt: -1 }).lean();
+    const rawProjects = await Project.find(query).lean();
+    const projects = rawProjects.sort((a: any, b: any) => {
+      const orderA = a.order && a.order > 0 ? a.order : 999999;
+      const orderB = b.order && b.order > 0 ? b.order : 999999;
+      if (orderA !== orderB) return orderA - orderB;
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
     return NextResponse.json({ projects });
   } catch (error) {
     console.error("GET /api/projects error:", error);

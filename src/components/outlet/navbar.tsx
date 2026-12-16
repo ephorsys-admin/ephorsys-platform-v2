@@ -525,7 +525,7 @@ export function Navbar() {
               <DesktopNavLink href="/career" isActive={pathname === "/career"}>
                 Career
               </DesktopNavLink>
-              <DesktopNavLink href="/" isActive={pathname === "/"}>
+              <DesktopNavLink href="/Courses" isActive={pathname === "/Courses"}>
                 Courses
               </DesktopNavLink>
               <DesktopNavLink
@@ -588,7 +588,7 @@ export function Navbar() {
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#74c316]/10">
           <span
             className="text-xl font-extrabold tracking-tight text-[#74c316]"
-            style={{ fontFamily: "'Syne', sans-serif" }}
+            style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             Ephorsys
           </span>

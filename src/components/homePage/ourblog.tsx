@@ -203,7 +203,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
               style={{
                 background: '#74c316',
                 color: '#021a0a',
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "'Poppins', sans-serif",
               }}
             >
               <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-xl" />

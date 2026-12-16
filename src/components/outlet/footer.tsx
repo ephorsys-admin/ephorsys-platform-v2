@@ -10,13 +10,13 @@ import {
 import { BsTwitterX } from "react-icons/bs";
 
 const companyLinks = [
-  { label: "Home",       path: "/" },
-  { label: "About Us",  path: "/about" },
-  { label: "Team",      path: "/team" },
+  { label: "Home", path: "/" },
+  { label: "About Us", path: "/about" },
+  { label: "Team", path: "/team" },
   { label: "Portfolio", path: "/portfolio" },
-  { label: "Careers",   path: "/career" },
-  { label: "Blog",      path: "/blog" },
-  { label: "Contact Us",path: "/contact" },
+  { label: "Careers", path: "/career" },
+  { label: "Blog", path: "/blog" },
+  { label: "Contact Us", path: "/contact" },
 ];
 
 const SERVICES = [
@@ -35,11 +35,11 @@ const industries = [
 ];
 
 const socials = [
-  { href: "https://www.linkedin.com/company/ephorsys/",    icon: <FaLinkedin size={20} /> },
-  { href: "https://www.instagram.com/ephorsysofficial",    icon: <FaInstagram size={20} /> },
-  { href: "https://x.com/ephorsys?s=20",                   icon: <BsTwitterX size={20} /> },
-  { href: "https://www.facebook.com/share/1D8b4PDFrf/",    icon: <FaFacebook size={20} /> },
-  { href: "https://youtube.com/@ephorsys",                 icon: <FaYoutube size={20} /> },
+  { href: "https://www.linkedin.com/company/ephorsys/", icon: <FaLinkedin size={20} /> },
+  { href: "https://www.instagram.com/ephorsysofficial", icon: <FaInstagram size={20} /> },
+  { href: "https://x.com/ephorsys?s=20", icon: <BsTwitterX size={20} /> },
+  { href: "https://www.facebook.com/share/1D8b4PDFrf/", icon: <FaFacebook size={20} /> },
+  { href: "https://youtube.com/@ephorsys", icon: <FaYoutube size={20} /> },
 ];
 
 export default function Footer() {
@@ -53,16 +53,23 @@ export default function Footer() {
                        rounded-3xl sm:rounded-4xl lg:rounded-5xl
                        mx-2 sm:mx-4 md:mx-6 mb-4">
 
-      {/* Watermark — desktop only */}
-      <div className="absolute inset-0 mt-100  flex font-heading justify-center pointer-events-none select-none">
-        <h1 className="hidden lg:block lg:text-8xl lg:pt-36 xl:text-9xl xl:pt-6
-                         bg-linear-to-t from-[#74c316]/10 via-[#74c316]/25 to-[#74c316]/15
-                         bg-clip-text text-transparent font-extrabold ">
-          EPHORSYS
-        </h1>
+      {/* Background Watermark — Title Case "Ephorsys" behind content */}
+      <div className="absolute inset-x-0 bottom-12 sm:bottom-14 md:bottom-16 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
+        <span
+          className="
+            font-heading font-black
+            text-[clamp(80px,15vw,230px)]
+            leading-none
+            tracking-tight
+            whitespace-nowrap
+            text-[#74c316]/[0.08]
+          "
+        >
+          Ephorsys
+        </span>
       </div>
 
-      <div className="relative mx-auto py-10 sm:py-12 md:py-16 max-w-7xl">
+      <div className="relative z-10 mx-auto py-10 sm:py-12 md:py-16 max-w-7xl">
 
         {/* ── GRID ── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4
@@ -70,64 +77,64 @@ export default function Footer() {
                         px-0 sm:px-4 md:px-8 lg:px-10">
 
           {/* ── Col 1: Logo + Contact + Social ── */}
-       {/* ── Col 1: Logo + Contact + Social ── */}
-<div className="flex flex-col gap-4 sm:col-span-2  lg:col-span-1 ">
-  <Link href="/" className="inline-flex items-center gap-2">
-<Image
-                      src="/Ephorsyslogo2.png"
-                      alt="Ephorsys Logo"
-                      width={300}
-                      height={90}
-                      className="w-[300px] h-[80px] object-cover "
-                      priority
-                    />
+          {/* ── Col 1: Logo + Contact + Social ── */}
+          <div className="flex flex-col gap-4 sm:col-span-2  lg:col-span-1 ">
+            <Link href="/" className="inline-flex items-center gap-2">
+              <Image
+                src="/Ephorsyslogo2.png"
+                alt="Ephorsys Logo"
+                width={300}
+                height={90}
+                className="w-[300px] h-[80px] object-cover "
+                priority
+              />
 
-  </Link>
+            </Link>
 
-  <p className="text-sm text-[#c5e08a]/80 leading-relaxed max-w-xs">
-    Code It. Market It. Automate It. Full-stack development, digital growth strategies, and custom software solutions for businesses ready to scale.
-  </p>
+            <p className="text-sm text-[#c5e08a]/80 leading-relaxed max-w-xs">
+              Code It. Market It. Automate It. Full-stack development, digital growth strategies, and custom software solutions for businesses ready to scale.
+            </p>
 
-  <div className="space-y-3 text-sm text-[#c5e08a]">
-    <p className="flex items-center gap-2">
-      <FaPhone className="text-[#74c316] shrink-0" />
-      <span>+91 9556536002</span>
-    </p>
-    <p className="flex items-center gap-2">
-      <FaEnvelope className="text-[#74c316] shrink-0" />
-      <a href="mailto:business@ephorsys.com"
-         className="hover:text-[#74c316] transition break-all">
-        business@ephorsys.com
-      </a>
-    </p>
-    <p className="flex items-center gap-2">
-      <FaEnvelope className="text-[#74c316] shrink-0" />
-      <a href="mailto:hr@ephorsys.com"
-         className="hover:text-[#74c316] transition break-all">
-        hr@ephorsys.com
-      </a>
-    </p>
-    <p className="flex items-start gap-2">
-      <FaMapMarkerAlt className="text-[#74c316] mt-1 shrink-0" />
-      <span className="leading-relaxed">
-        Ephorsys Private Limited: 1st floor, K8/733, Kalinga Nagar, Bhubaneswar, near Sum Ultimate, 751003
-      </span>
-    </p>
-  </div>
+            <div className="space-y-3 text-sm text-[#c5e08a]">
+              <p className="flex items-center gap-2">
+                <FaPhone className="text-[#74c316] shrink-0" />
+                <span>+91 9556536002</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <FaEnvelope className="text-[#74c316] shrink-0" />
+                <a href="mailto:business@ephorsys.com"
+                  className="hover:text-[#74c316] transition break-all">
+                  business@ephorsys.com
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <FaEnvelope className="text-[#74c316] shrink-0" />
+                <a href="mailto:hr@ephorsys.com"
+                  className="hover:text-[#74c316] transition break-all">
+                  hr@ephorsys.com
+                </a>
+              </p>
+              <p className="flex items-start gap-2">
+                <FaMapMarkerAlt className="text-[#74c316] mt-1 shrink-0" />
+                <span className="leading-relaxed">
+                  Ephorsys Private Limited: 1st floor, K8/733, Kalinga Nagar, Bhubaneswar, near Sum Ultimate, 751003
+                </span>
+              </p>
+            </div>
 
-  {/* Social icons */}
-  <div className="flex gap-4 pt-3 flex-wrap">
-    {socials.map(({ href, icon }) => (
-      <Link key={href} href={href} target="_blank"
-            className="text-[#c5e08a] hover:text-[#74c316]
+            {/* Social icons */}
+            <div className="flex gap-4 pt-3 flex-wrap">
+              {socials.map(({ href, icon }) => (
+                <Link key={href} href={href} target="_blank"
+                  className="text-[#c5e08a] hover:text-[#74c316]
                        transition-all hover:scale-110
                        w-9 h-9 flex items-center justify-center
                        rounded-full border border-white/10 hover:border-[#74c316]/40">
-        {icon}
-      </Link>
-    ))}
-  </div>
-</div>
+                  {icon}
+                </Link>
+              ))}
+            </div>
+          </div>
 
           {/* ── Col 2: What We Do ── */}
           <div className="flex flex-col">
@@ -139,7 +146,7 @@ export default function Footer() {
               {SERVICES.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}
-                        className="hover:text-[#74c316] transition-colors duration-200
+                    className="hover:text-[#74c316] transition-colors duration-200
                                    hover:translate-x-0.5 inline-block">
                     {item.label}
                   </Link>
@@ -158,7 +165,7 @@ export default function Footer() {
               {companyLinks.map(({ label, path }) => (
                 <li key={label}>
                   <Link href={path}
-                        className="hover:text-[#74c316] font-heading transition-colors duration-200
+                    className="hover:text-[#74c316] font-heading transition-colors duration-200
                                    hover:translate-x-0.5 inline-block">
                     {label}
                   </Link>
@@ -186,8 +193,8 @@ export default function Footer() {
         </div>
 
         {/* ── Copyright & Legal ── */}
-        <div className="mt-10 sm:mt-14 md:mt-18
-                        pt-6 sm:pt-8 md:pt-10 xl:mt-20
+        <div className="mt-8 sm:mt-12 md:mt-14
+                        pt-6 sm:pt-8
                         border-t border-white/10
                         flex justify-center items-center
                         text-[0.7rem] sm:text-xs tracking-wider
@@ -196,15 +203,15 @@ export default function Footer() {
             <span className="whitespace-nowrap hover:text-white transition-colors duration-300 cursor-default">
               © 2026 Ephorsys Pvt. Ltd. All rights reserved.
             </span>
-            
+
             <span className="hidden sm:block w-1 h-1 rounded-full bg-[#c5e08a]/40" />
-            
+
             <Link href="/privacy-policy" className="hover:text-[#74c316] transition-colors duration-300 whitespace-nowrap">
               Privacy Policy
             </Link>
 
             <span className="hidden sm:block w-1 h-1 rounded-full bg-[#c5e08a]/40" />
-            
+
             <Link href="/terms-of-service" className="hover:text-[#74c316] transition-colors duration-300 whitespace-nowrap">
               Terms & Conditions
             </Link>

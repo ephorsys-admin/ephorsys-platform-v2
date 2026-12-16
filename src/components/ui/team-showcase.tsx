@@ -103,7 +103,7 @@ function MemberCard({
           fontWeight: 300,
           color: 'rgba(255,255,255,0.3)',
           letterSpacing: '0.13em',
-          fontFamily: "'Outfit', sans-serif",
+          fontFamily: "'Poppins', sans-serif",
           opacity: isHovered ? 0 : 1,
           transition: 'opacity 0.25s ease',
         }}
@@ -126,9 +126,9 @@ function MemberCard({
       >
         <p
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Poppins', sans-serif",
             fontSize: nameSize,
-            fontWeight: 400,
+            fontWeight: 600,
             color: '#fff',
             margin: '0 0 3px',
             lineHeight: 1.15,
@@ -144,7 +144,7 @@ function MemberCard({
             letterSpacing: '0.15em',
             color: 'rgba(255,255,255,0.5)',
             margin: 0,
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "'Poppins', sans-serif",
           }}
         >
           {member.role}
@@ -206,8 +206,8 @@ function SectionLabel({ label }: { label: string }) {
           letterSpacing: '0.22em',
           textTransform: 'uppercase',
           color: 'var(--color-text-secondary)',
-          fontWeight: 400,
-          fontFamily: "'Outfit', sans-serif",
+          fontWeight: 500,
+          fontFamily: "'Poppins', sans-serif",
           whiteSpace: 'nowrap',
         }}
       >
@@ -281,13 +281,8 @@ export default function TeamShowcase({
 
   return (
     <>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Outfit:wght@300;400;500&display=swap"
-      />
-
       <section
-        style={{ width: '100%', maxWidth: '72rem', margin: '0 auto', padding: '3.5rem 1.5rem', fontFamily: "'Outfit', sans-serif" }}
+        style={{ width: '100%', maxWidth: '72rem', margin: '0 auto', padding: '3.5rem 1.5rem', fontFamily: "'Poppins', sans-serif" }}
         aria-label="Team"
       >
         {/* ── Leadership ── */}

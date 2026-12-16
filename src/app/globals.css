@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -8,8 +9,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
- --font-heading: var(--font-syne);
-  --font-body: var(--font-inter);
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-sans: 'Poppins', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-syne: 'Poppins', sans-serif;
+  --font-inter: 'Poppins', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -47,7 +52,7 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* ── Custom Brand Colors ── */
+  /* Custom Brand Colors */
   --color-brand-primary: #47ea4e;
   --color-brand-secondary: #0d7f59;
   --color-brand-dark: var(--brand-dark);
@@ -55,21 +60,29 @@
   --color-brand-white: var(--brand-white);
 
   --animate-marquee: marquee 30s linear infinite;
-    @keyframes marquee {
+
+  @keyframes marquee {
     from { transform: translateX(0); }
-    to   { transform: translateX(-33.333%); }
+    to { transform: translateX(-33.333%); }
   }
 }
 
 :root {
-  /* ── Custom Brand Palette ── */
+  /* Font Families */
+  --font-poppins: 'Poppins', sans-serif;
+  --font-syne: 'Poppins', sans-serif;
+  --font-inter: 'Poppins', sans-serif;
+  --font-sans: 'Poppins', sans-serif;
+  font-family: 'Poppins', sans-serif;
+
+  /* Custom Brand Palette */
   --brand-blue: #133b93;
   --brand-dark: #133b93;
   --brand-light: #C9C3FB;
   --brand-secondary: #0d7f59;
   --brand-white: #eef4ee;
 
-  /* ── Core Theme ── */
+  /* Core Theme */
   --background: oklch(1 0 0);
   --foreground: #262626;
   --card: oklch(1 0 0);
@@ -103,7 +116,7 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: #005F02;
 
-  /* ── View Transition timing ── */
+  /* View Transition timing */
   --vt-exit-duration: 150ms;
   --vt-enter-duration: 220ms;
   --vt-enter-delay: 80ms;
@@ -111,14 +124,14 @@
 }
 
 .dark {
-  /* ── Custom Brand Palette (dark mode) ── */
+  /* Custom Brand Palette (dark mode) */
   --brand-blue: #6E54F3;
   --brand-dark: #1a1a1a;
   --brand-light: #C9C3FB;
   --brand-secondary: #0d7f59;
   --brand-white: #1a1a1a;
 
-  /* ── Core Theme (dark mode) ── */
+  /* Core Theme (dark mode) */
   --background: #1a1a1a;
   --foreground: oklch(0.985 0 0);
   --card: #262626;
@@ -151,31 +164,37 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: #00a304;
 }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    font-family: 'Poppins', sans-serif;
   }
 
   html {
-    font-family: var(--font-inter);
+    font-family: 'Poppins', sans-serif;
   }
 
   body {
     @apply bg-background text-foreground;
     background-color: var(--color-brand-white);
-    font-family: var(--font-inter);
+    font-family: 'Poppins', sans-serif;
 
     /* Smooth rendering */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 ,p, span {
-    font-family: var(--font-syne);
+  h1, h2, h3, h4, h5, h6, p, span, a, button, input, textarea, select {
+    font-family: 'Poppins', sans-serif;
   }
 }
 
-/* -- Preloader -- */
+.font-syne, .font-inter, .syne, .font-sans {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Preloader */
 .loader {
   display: flex;
   margin: 0.25em 0;
@@ -247,7 +266,7 @@
     var(--vt-exit-duration) ease-in both vt-slide-out;
 }
 
-/* New page: fade in + slides up, delayed so exit clears first */
+/* New page: fade in + slides up */
 ::view-transition-new(.page-enter) {
   animation:
     var(--vt-enter-duration) ease-out var(--vt-enter-delay) both vt-fade-in,
@@ -256,27 +275,30 @@
 
 @keyframes vt-fade-out {
   from { opacity: 1; }
-  to   { opacity: 0; }
-}
-@keyframes vt-fade-in {
-  from { opacity: 0; filter: blur(2px); }
-  to   { opacity: 1; filter: blur(0);   }
-}
-@keyframes vt-slide-out {
-  from { transform: translateY(0); }
-  to   { transform: translateY(calc(var(--vt-slide-offset) * 0.5)); }
-}
-@keyframes vt-slide-in {
-  from { transform: translateY(calc(var(--vt-slide-offset) * -1)); }
-  to   { transform: translateY(0); }
+  to { opacity: 0; }
 }
 
-/* Clicks pass through the transition overlay — no dead clicks */
+@keyframes vt-fade-in {
+  from { opacity: 0; filter: blur(2px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes vt-slide-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(var(--vt-slide-offset) * 0.5)); }
+}
+
+@keyframes vt-slide-in {
+  from { transform: translateY(calc(var(--vt-slide-offset) * -1)); }
+  to { transform: translateY(0); }
+}
+
+/* Clicks pass through the transition overlay */
 ::view-transition {
   pointer-events: none;
 }
 
-/* Respect reduced-motion: instant swap, no animation */
+/* Respect reduced-motion: instant swap */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),

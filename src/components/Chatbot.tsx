@@ -231,7 +231,7 @@ export default function Chatbot() {
             animate-fade-in
           "
           style={{
-            fontFamily: "var(--font-inter)",
+            fontFamily: "'Poppins', sans-serif",
           }}
         >
           {/* ================================

@@ -32,6 +32,7 @@ export const createProjectSchema = z.object({
   solution: z.string().min(10, "Solution must be at least 10 characters"),
   role: z.string().min(2, "Role is required"),
   teamSize: z.coerce.number().min(1, "Team size must be at least 1"),
+  order: z.coerce.number().optional().default(0),
   startDate: z.string().min(1, "Start date is required"),
   endDate: z.string().min(1, "End date is required"),
   durationText: z.string().min(1, "Duration description is required"),

@@ -16,6 +16,7 @@ type Project = {
   tagline: string;
   isFeatured: boolean;
   isPublished: boolean;
+  order?: number;
   createdAt: string;
 };
 
@@ -155,6 +156,9 @@ export default function AdminPortfolioPage() {
                   <h3 className="font-bold text-gray-900 text-base truncate tracking-tight">{project.title}</h3>
                   <span className="shrink-0 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg border bg-gray-50 text-gray-550 border-gray-200">
                     {getCategoryLabel(project.category)}
+                  </span>
+                  <span className="shrink-0 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg border bg-[#74c316]/10 text-[#42720e] border-[#74c316]/30">
+                    Order: {project.order && project.order > 0 ? `#${project.order}` : "Unset"}
                   </span>
                   {project.isFeatured && (
                     <span className="shrink-0 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg border bg-amber-50 text-amber-700 border-amber-200 flex items-center gap-1">
