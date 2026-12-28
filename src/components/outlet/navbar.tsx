@@ -525,7 +525,7 @@ export function Navbar() {
               <DesktopNavLink href="/career" isActive={pathname === "/career"}>
                 Career
               </DesktopNavLink>
-              <DesktopNavLink href="/Courses" isActive={pathname === "/Courses"}>
+              <DesktopNavLink href="https://www.ephorx.com/" isActive={false}>
                 Courses
               </DesktopNavLink>
               <DesktopNavLink
@@ -637,9 +637,9 @@ export function Navbar() {
             Career
           </MobileNavLink>
           <MobileNavLink
-            href="/"
+            href="https://www.ephorx.com/"
             onClick={closeMobileMenu}
-            isActive={pathname === "/"}
+            isActive={false}
           >
             Courses
           </MobileNavLink>
