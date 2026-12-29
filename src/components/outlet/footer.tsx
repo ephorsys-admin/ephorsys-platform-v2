@@ -215,6 +215,12 @@ export default function Footer() {
             <Link href="/terms-of-service" className="hover:text-[#74c316] transition-colors duration-300 whitespace-nowrap">
               Terms & Conditions
             </Link>
+
+            <span className="hidden sm:block w-1 h-1 rounded-full bg-[#c5e08a]/40" />
+
+            <Link href="/sitemap" className="hover:text-[#74c316] transition-colors duration-300 whitespace-nowrap">
+              Sitemap
+            </Link>
           </div>
         </div>
       </div>
