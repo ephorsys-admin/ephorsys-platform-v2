@@ -1,11 +1,21 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+
+const ROTATING_WORDS = ["Innovation", "Growth", "Success", "Automation", "Scale"];
 
 export default function HeroSection({ heroStats = [] }: { heroStats?: any[] }) {
   const router = useRouter();
   const hexRef = useRef(null);
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
+    }, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
   const satisfactionStat = heroStats.find((s) => s.order === 0) || {
     value: "99.9%",
@@ -59,6 +69,13 @@ export default function HeroSection({ heroStats = [] }: { heroStats?: any[] }) {
           0%, 100% { transform: translateY(0px); }
           50%       { transform: translateY(6px); }
         }
+        @keyframes heroWordIn {
+          0%   { opacity: 0; transform: translateY(8px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-hero-word {
+          animation: heroWordIn 0.45s ease-out both;
+        }
 
         .animate-pulse-dot     { animation: pulse     2s   ease-in-out infinite; }
         .animate-float-up      { animation: floatUp   3s   ease-in-out infinite; }
@@ -99,9 +116,11 @@ export default function HeroSection({ heroStats = [] }: { heroStats?: any[] }) {
               style={{ color: "var(--text-dark)" }}>
               Software That<br />
               Drives{" "}
-              <span className="inline-block rounded-lg mr-4 text-[95%] pr-1"
+              <span
+                key={ROTATING_WORDS[wordIndex]}
+                className="inline-block rounded-lg mr-4 text-[95%] px-2 animate-hero-word"
                 style={{ background: "var(--green)", color: "var(--text-dark)" }}>
-                Innovation
+                {ROTATING_WORDS[wordIndex]}
               </span>
             </h1>
 

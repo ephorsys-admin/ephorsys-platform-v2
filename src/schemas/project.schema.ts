@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const projectCategorySchema = z.enum(["web_dev", "app_dev", "seo", "marketing", "branding"]);
+export const portfolioTypeSchema = z.enum(["website_app", "digital_marketing"]);
 export const projectStatusSchema = z.enum(["completed", "ongoing", "live"]);
 
 export const testimonialSchema = z.object({
@@ -24,6 +25,7 @@ export const createProjectSchema = z.object({
     .min(3)
     .regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens"),
   category: projectCategorySchema,
+  portfolioType: portfolioTypeSchema.default("website_app"),
   clientName: z.string().min(2, "Client name is required"),
   clientIndustry: z.string().min(2, "Client industry is required"),
   thumbnailImage: z.string().min(1, "Thumbnail image is required"),

@@ -5,6 +5,7 @@ export interface IProject extends Document {
   title: string;
   slug: string;
   category: "web_dev" | "app_dev" | "seo" | "marketing" | "branding";
+  portfolioType?: "website_app" | "digital_marketing";
   clientName: string;
   clientIndustry: string;
   thumbnailImage: string;
@@ -47,6 +48,11 @@ const ProjectSchema = new Schema<IProject>(
       type: String,
       enum: ["web_dev", "app_dev", "seo", "marketing", "branding"],
       required: true,
+    },
+    portfolioType: {
+      type: String,
+      enum: ["website_app", "digital_marketing"],
+      default: "website_app",
     },
     clientName: { type: String, required: true },
     clientIndustry: { type: String, required: true },

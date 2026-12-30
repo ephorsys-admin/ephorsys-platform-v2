@@ -32,6 +32,7 @@ export default function ProjectEditorPage() {
       title: "",
       slug: "",
       category: "web_dev",
+      portfolioType: "website_app",
       clientName: "",
       clientIndustry: "",
       thumbnailImage: "",
@@ -84,6 +85,7 @@ export default function ProjectEditorPage() {
           setValue("title", p.title);
           setValue("slug", p.slug);
           setValue("category", p.category);
+          setValue("portfolioType", p.portfolioType ?? "website_app");
           setValue("clientName", p.clientName);
           setValue("clientIndustry", p.clientIndustry);
           setValue("thumbnailImage", p.thumbnailImage);
@@ -207,7 +209,16 @@ export default function ProjectEditorPage() {
             {errors.tagline && <p className={errCls}>{errors.tagline.message?.toString()}</p>}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div>
+              <label className={labelCls}>Portfolio Section *</label>
+              <select {...register("portfolioType")} className={`${inputCls} [&>option]:bg-white`}>
+                <option value="website_app">Website / App</option>
+                <option value="digital_marketing">Digital Marketing</option>
+              </select>
+              {errors.portfolioType && <p className={errCls}>{errors.portfolioType.message?.toString()}</p>}
+            </div>
+
             <div>
               <label className={labelCls}>Category *</label>
               <select {...register("category")} className={`${inputCls} [&>option]:bg-white`}>
